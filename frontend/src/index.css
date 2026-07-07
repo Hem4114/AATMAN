@@ -15,39 +15,39 @@
 
 @layer base {
   :root {
-    --brand-bg: #F7F5F0;
-    --brand-primary: #1E40AF;
-    --brand-accent: #E0F2FE;
-    --brand-card: rgba(255, 255, 255, 0.75); /* Clean glass-beige card */
-    --brand-border: rgba(30, 64, 175, 0.15); /* Touch of blue */
-    --brand-text: #0F172A;
-    --brand-secondary: #475569;
-    --brand-danger: #DC2626;
+    --brand-bg: #EAE6DF; /* Premium Sand / Light Warm Grey */
+    --brand-primary: #8B7355; /* Rich Coffee / Bronze */
+    --brand-accent: #FDFCFB; /* Soft Sand Cream */
+    --brand-card: rgba(255, 255, 255, 0.7); /* Clean Frosted White Card */
+    --brand-border: rgba(139, 115, 85, 0.15); /* Coffee Outline */
+    --brand-text: #2D2722; /* Espresso Brown */
+    --brand-secondary: #73675E; /* Muted Taupe / Latte */
+    --brand-danger: #D32F2F;
     --shadow-light: rgba(255,255,255,0.95);
-    --shadow-dark: rgba(15,23,42,0.04);
+    --shadow-dark: rgba(45,39,34,0.04);
     
-    /* Warm/blue-tinted shadow for light mode */
-    --card-shadow: rgba(30, 64, 175, 0.1);
+    /* Warm coffee shadow for light mode */
+    --card-shadow: rgba(139, 115, 85, 0.08);
     --card-inset: rgba(255, 255, 255, 0.8);
-    --brand-glow: rgba(30, 64, 175, 0.15);
+    --brand-glow: rgba(139, 115, 85, 0.15);
   }
   
   .dark {
-    --brand-bg: #090E17; /* Deep Navy Blue Space */
-    --brand-primary: #3B82F6; /* Vibrant Blue */
-    --brand-accent: #1E293B; /* Slate Navy Accent */
-    --brand-card: rgba(15, 23, 42, 0.7); /* Translucent navy card */
-    --brand-border: rgba(59, 130, 246, 0.2); /* Glowing blue border */
-    --brand-text: #F8FAFC;
-    --brand-secondary: #94A3B8;
-    --brand-danger: #EF4444;
-    --shadow-light: rgba(30, 41, 59, 0.3);
-    --shadow-dark: rgba(2, 4, 8, 0.6);
+    --brand-bg: #15110E; /* Deep Espresso Bean Dark */
+    --brand-primary: #D4B285; /* Warm Golden Latte Cream */
+    --brand-accent: #2A211B; /* Rich Dark Coffee Accent */
+    --brand-card: rgba(38, 31, 26, 0.7); /* Translucent Coffee Card */
+    --brand-border: rgba(212, 178, 133, 0.2); /* Glowing Golden-Bronze Border */
+    --brand-text: #EAE6DF;
+    --brand-secondary: #AB9A8D;
+    --brand-danger: #EF5350;
+    --shadow-light: rgba(42, 33, 27, 0.3);
+    --shadow-dark: rgba(5, 4, 3, 0.6);
     
-    /* Keep original shadow for dark mode */
-    --card-shadow: rgba(0,0,0,0.3);
-    --card-inset: rgba(255,255,255,0.05);
-    --brand-glow: rgba(59, 130, 246, 0.35);
+    /* Deep shadow for dark mode */
+    --card-shadow: rgba(0,0,0,0.45);
+    --card-inset: rgba(255,255,255,0.03);
+    --brand-glow: rgba(212, 178, 133, 0.35);
   }
   
   body {

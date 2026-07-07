@@ -28,14 +28,15 @@ export default function ThemeToggle() {
   return (
     <div 
       onClick={toggleTheme}
-      className={`relative w-[110px] h-10 rounded-full cursor-pointer flex items-center px-1 transition-colors duration-500 overflow-hidden ${
-        isDark ? 'bg-[#0b132b]' : 'bg-[#e2e8f0]'
+      className={`relative w-10 h-20 rounded-full cursor-pointer flex flex-col justify-between items-center py-1 transition-colors duration-500 overflow-hidden ${
+        isDark ? 'bg-[#2A211B]' : 'bg-[#DCD6CD]'
       }`}
       style={{ boxShadow: 'inset 0 4px 10px rgba(0, 0, 0, 0.15)' }}
     >
-      <div className="absolute inset-0 flex justify-between items-center px-3.5 pointer-events-none text-xs font-bold uppercase tracking-widest z-0">
-        <span className={`transition-opacity duration-300 ${isDark ? 'opacity-100 text-[var(--color-brand-secondary)]' : 'opacity-0'}`}>Dark</span>
-        <span className={`transition-opacity duration-300 ${isDark ? 'opacity-0' : 'opacity-100 text-[var(--color-brand-secondary)]'}`}>Light</span>
+      {/* Background Icons */}
+      <div className="absolute inset-0 flex flex-col justify-between items-center py-2 pointer-events-none z-0">
+        <Sun size={14} className={`${isDark ? 'text-[var(--color-brand-secondary)] opacity-40' : 'opacity-0'} transition-opacity duration-300`} />
+        <Moon size={14} className={`${isDark ? 'opacity-0' : 'text-[var(--color-brand-secondary)] opacity-40'} transition-opacity duration-300`} />
       </div>
       
       <motion.div
@@ -46,7 +47,7 @@ export default function ThemeToggle() {
             : 'bg-white/40 border-white/40 backdrop-blur-md'
         }`}
         animate={{ 
-          x: isDark ? 62 : 0, 
+          y: isDark ? 40 : 0, 
         }}
         transition={{ type: "spring", stiffness: 500, damping: 30 }}
       >
@@ -59,3 +60,4 @@ export default function ThemeToggle() {
     </div>
   );
 }
+

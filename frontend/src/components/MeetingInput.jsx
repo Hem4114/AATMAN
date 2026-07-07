@@ -1,10 +1,7 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Brain } from 'lucide-react';
 
-export default function MeetingInput({ onGenerate, isGenerating }) {
-  const [notes, setNotes] = useState('');
-
+export default function MeetingInput({ onGenerate, isGenerating, notes, setNotes }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!notes.trim() || isGenerating) return;
@@ -50,7 +47,7 @@ export default function MeetingInput({ onGenerate, isGenerating }) {
         >
           {isGenerating ? (
             <>
-              <Sparkles size={18} className="animate-pulse" />
+              <Brain size={18} className="animate-pulse" />
               Generating...
             </>
           ) : (
