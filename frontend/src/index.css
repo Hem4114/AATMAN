@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-card: var(--brand-card);
+  --color-brand-border: var(--brand-border);
+  --color-brand-text: var(--brand-text);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-danger: var(--brand-danger);
+}
+
+@layer base {
+  :root {
+    --brand-bg: #F7F5F0;
+    --brand-primary: #1E40AF;
+    --brand-accent: #E0F2FE;
+    --brand-card: rgba(255, 255, 255, 0.75); /* Clean glass-beige card */
+    --brand-border: rgba(30, 64, 175, 0.15); /* Touch of blue */
+    --brand-text: #0F172A;
+    --brand-secondary: #475569;
+    --brand-danger: #DC2626;
+    --shadow-light: rgba(255,255,255,0.95);
+    --shadow-dark: rgba(15,23,42,0.04);
+    
+    /* Warm/blue-tinted shadow for light mode */
+    --card-shadow: rgba(30, 64, 175, 0.1);
+    --card-inset: rgba(255, 255, 255, 0.8);
+    --brand-glow: rgba(30, 64, 175, 0.15);
+  }
+  
+  .dark {
+    --brand-bg: #090E17; /* Deep Navy Blue Space */
+    --brand-primary: #3B82F6; /* Vibrant Blue */
+    --brand-accent: #1E293B; /* Slate Navy Accent */
+    --brand-card: rgba(15, 23, 42, 0.7); /* Translucent navy card */
+    --brand-border: rgba(59, 130, 246, 0.2); /* Glowing blue border */
+    --brand-text: #F8FAFC;
+    --brand-secondary: #94A3B8;
+    --brand-danger: #EF4444;
+    --shadow-light: rgba(30, 41, 59, 0.3);
+    --shadow-dark: rgba(2, 4, 8, 0.6);
+    
+    /* Keep original shadow for dark mode */
+    --card-shadow: rgba(0,0,0,0.3);
+    --card-inset: rgba(255,255,255,0.05);
+    --brand-glow: rgba(59, 130, 246, 0.35);
+  }
+  
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-text);
+    font-family: 'Inter', system-ui, sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    transition: background-color 0.8s ease;
+  }
+  
+  .font-elegant {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+  }
+  
+  body.app-glow-active .ambient-light {
+    opacity: 0.8 !important;
+    transform: scale(1.4) !important;
+    filter: blur(100px) !important;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--color-brand-card);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--color-brand-border);
+    box-shadow: 
+      0 20px 40px -20px var(--card-shadow),
+      0 0 10px var(--card-inset) inset;
+  }
+  
+  .glass-input {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--color-brand-border);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05) inset;
+  }
+
+  .eclipse-input {
+    background-color: var(--color-brand-bg);
+    border: none;
+    /* Light mode: inset shadow for recessed effect */
+    box-shadow: 
+      inset 6px 6px 12px var(--shadow-dark),
+      inset -6px -6px 12px var(--shadow-light),
+      0 0 0 var(--brand-glow);
+    transition: box-shadow 0.7s ease, transform 0.7s ease;
+  }
+
+  .eclipse-input:hover,
+  .eclipse-input:focus {
+    box-shadow: 
+      inset 6px 6px 12px var(--shadow-dark),
+      inset -6px -6px 12px var(--shadow-light),
+      0 0 30px 5px var(--brand-glow);
+    outline: none;
+  }
+
+  .dark .eclipse-input {
+    /* Dark mode: outer shadow */
+    box-shadow: 
+      -8px -8px 16px var(--shadow-light), 
+      8px 8px 16px var(--shadow-dark),
+      0 0 0 var(--brand-glow);
+  }
+
+  .dark .eclipse-input:hover,
+  .dark .eclipse-input:focus {
+    box-shadow: 
+      -8px -8px 16px var(--shadow-light), 
+      8px 8px 16px var(--shadow-dark),
+      0 0 30px 5px var(--brand-glow);
+    outline: none;
+  }
+}

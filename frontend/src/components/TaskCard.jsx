@@ -1,0 +1,112 @@
+import { motion } from 'framer-motion';
+import { Calendar, User, CheckCircle2, Edit2, Trash2 } from 'lucide-react';
+
+export default function TaskCard({ task, index, onToggleStatus, onEdit, onDelete }) {
+  const isCompleted = task.status === 'Completed';
+
+  const priorityStyles = {
+    High: { bg: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25', text: '' },
+    Medium: { bg: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25', text: '' },
+    Low: { bg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25', text: '' },
+  };
+
+  const pStyle = priorityStyles[task.priority] || priorityStyles.Medium;
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 20, scale: 0.98 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.2 } }}
+      transition={{ duration: 0.4, delay: index * 0.05, ease: [0.23, 1, 0.32, 1] }}
+      whileHover={{ y: -6, boxShadow: '0 20px 40px -15px var(--card-shadow)' }}
+      className={`glass-card rounded-2xl p-6 flex flex-col gap-5 relative overflow-hidden transition-all duration-300 group ${
+        isCompleted ? 'bg-[var(--color-brand-accent)]/30' : ''
+      }`}
+    >
+      {/* Top row: Priority and Actions */}
+      <div className="flex justify-between items-center">
+        <div className="flex items-center gap-3">
+          <div className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border ${pStyle.bg} ${pStyle.text}`}>
+            {task.priority}
+          </div>
+          
+          <div className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border ${
+            task.status === 'Completed' ? 'bg-[var(--color-brand-secondary)]/10 text-[var(--color-brand-secondary)] border-[var(--color-brand-secondary)]/20' :
+            task.status === 'In Progress' ? 'bg-[var(--color-brand-primary)]/10 text-[var(--color-brand-primary)] border-[var(--color-brand-primary)]/20' :
+            task.status === 'Cancelled' ? 'bg-black/5 dark:bg-white/5 text-[var(--color-brand-secondary)] border-transparent opacity-70' :
+            'bg-[var(--color-brand-secondary)]/5 text-[var(--color-brand-secondary)] border-[var(--color-brand-border)]/50'
+          }`}>
+            {task.status}
+          </div>
+        </div>
+        
+        <div className="flex items-center gap-0.5 opacity-40 group-hover:opacity-100 transition-opacity">
+          <button 
+            onClick={onEdit}
+            className="p-1.5 text-[var(--color-brand-secondary)] hover:text-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary)]/10 rounded-md transition-colors"
+            title="Edit Task"
+          >
+            <Edit2 size={15} />
+          </button>
+          <button 
+            onClick={onDelete}
+            className="p-1.5 text-[var(--color-brand-secondary)] hover:text-[var(--color-brand-danger)] hover:bg-[var(--color-brand-danger)]/10 rounded-md transition-colors"
+            title="Delete Task"
+          >
+            <Trash2 size={15} />
+          </button>
+        </div>
+      </div>
+
+      {/* Task Text */}
+      <div className="flex items-start gap-3 mt-1">
+        <button 
+          onClick={onToggleStatus}
+          className="mt-1 flex-shrink-0 focus:outline-none rounded-full"
+        >
+          {isCompleted ? (
+            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 400 }}>
+              <CheckCircle2 className="text-[var(--color-brand-text)]" size={22} />
+            </motion.div>
+          ) : (
+            <div className="w-5 h-5 rounded-full border-2 border-[var(--color-brand-secondary)]/40 hover:border-[var(--color-brand-primary)] hover:bg-[var(--color-brand-primary)]/10 transition-colors"></div>
+          )}
+        </button>
+        
+        <h3 className={`text-[var(--color-brand-text)] font-semibold text-[15px] leading-relaxed ${
+          isCompleted ? 'line-through text-[var(--color-brand-secondary)]' : ''
+        }`}>
+          {task.task}
+        </h3>
+      </div>
+
+      {/* Meta info: Owner and Date */}
+      <div className="flex flex-wrap items-center justify-between mt-auto pt-4 border-t border-[var(--color-brand-border)] text-xs font-semibold text-[var(--color-brand-secondary)]">
+        {task.owner ? (
+          <div className="flex items-center gap-1.5 text-[var(--color-brand-text)] border border-[var(--color-brand-border)] bg-[var(--color-brand-card)]/50 px-2.5 py-1.5 rounded-lg shadow-sm">
+            <User size={13} className="text-[var(--color-brand-secondary)]" />
+            <span>{task.owner}</span>
+          </div>
+        ) : (
+          <div className="flex items-center gap-1.5 opacity-50 px-2 py-1">
+            <User size={13} />
+            <span>Unassigned</span>
+          </div>
+        )}
+        
+        {task.due_date ? (
+          <div className="flex items-center gap-1.5 border border-[var(--color-brand-border)] bg-[var(--color-brand-card)]/50 text-[var(--color-brand-secondary)] px-2.5 py-1.5 rounded-lg shadow-sm">
+            <Calendar size={13} />
+            <span>{task.due_date}</span>
+          </div>
+        ) : (
+          <div className="flex items-center gap-1.5 opacity-50 px-2 py-1">
+            <Calendar size={13} />
+            <span>No deadline</span>
+          </div>
+        )}
+      </div>
+    </motion.div>
+  );
+}
